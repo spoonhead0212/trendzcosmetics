@@ -1,0 +1,58 @@
+.wrapper {
+    width: clamp(350px, 40vw, 500px);
+    overflow: hidden;
+    background-color: white;
+}
+
+
+.insideWrap {
+    display: flex;
+    align-items: center;
+}
+
+.btnWrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.btnWrap button {
+    flex-grow: 1;
+    font-family: var(--trendZFont);
+    font-size: var(--trendZRegFont);
+    color: black;
+    border: none;
+    padding-block: .75rem;
+    cursor: pointer;
+}
+
+.gutter {
+    width: 3px;
+    background-color: var(--trendZLightBlackClr);
+    min-height: 100%;
+}
+
+/* .activeForm {
+    background-color: black;
+} */
+
+.signIn::before,
+.register::before {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid black;
+  transition: transform 200ms ease-in-out;
+  -webkit-transition: transform 200ms ease-in-out;
+  -moz-transition: transform 200ms ease-in-out;
+  -ms-transition: transform 200ms ease-in-out;
+  -o-transition: transform 200ms ease-in-out;
+}
+
+.register::before {
+  transform: translateX(100%);
+  border-bottom: 2px solid var(--trendZLightBlackClr);
+}

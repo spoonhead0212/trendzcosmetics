@@ -1,0 +1,64 @@
+.formWrapper {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.formWrapper form {
+    width: 60%;
+    padding-block: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.formWrapper {
+    color: black;
+    margin-bottom: .5rem;
+}
+
+.formLable {
+    font-size: var(--trendZRegFont);
+}
+
+
+.formWrapper input {
+    font-family: var(--trendZFont);
+    font-size: var(--trendZRegFont);
+    width: 100%;
+    padding-block: .75rem;
+    padding-left: .25rem;
+    border: var(--trendZLightBlackClr) 1px solid;
+    margin-top: .5rem;
+}
+
+.formWrapper input:focus {
+    outline: var(--trendZLightBlackClr) 1px solid;
+}
+
+.submitbtn {
+    width: 100%;
+    text-align: center;
+    font-family: var(--trendZFont);
+    font-size: var(--trendZRegFont);
+    padding-block: .75rem;
+    background-color: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.submitbtn:hover {
+    background-color: rgb(40, 36, 36);
+}
+
+.inputError {
+    color: hsl(3, 86%, 64%);
+    font-size: var(--trendZRegFont);
+}
+
+.submitError {
+    color: hsl(3, 86%, 64%);
+    font-size: var(--trendZRegFont);
+    margin-bottom: 1rem;
+}

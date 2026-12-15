@@ -1,0 +1,10 @@
+# .gitignore
+node_modules/
+.next/
+dist/
+.DS_Store
+
+# env files, any depth
+.env
+.env.*
+*.env
