@@ -1,3 +1,4 @@
+
 import 'dotenv/config';
 import express from 'express'
 import morgan from 'morgan'
@@ -20,6 +21,9 @@ import { handlePaystackWebhook } from './controller/paymentVerifyAndWebhook';
 
 const app = express()
 
+// Render sits behind a proxy. Needed for secure cookies and real client IPs (rate limiter)
+app.set('trust proxy', 1)
+
 // Must come BEFORE express.json()
 app.post(
   '/api/webhooks/paystack',
@@ -27,73 +31,58 @@ app.post(
   handlePaystackWebhook
 );
 
-// ENABLE COOKIE PARSING
 app.use(cookieParser())
 
-
-// SECURITY
-// app.use(helmet());
 app.use(
   helmet({
-    crossOriginResourcePolicy: {
-      policy: "cross-origin",
-    },
-  })
-);
-
-// CONFIGURE CORS FOR CREDENTIALS
-app.use(
-    cors({
-    origin: 'http://localhost:3000', // Your Next.js frontend URL
-    credentials: true, // Allows cookies to travel across origins
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 )
 
-// RATE LIMITING. LIMIT REQUEST SENT BY A SINGLE USER
-const limiter = rateLimit({
-    max: 1000,
-	  windowMs: 60 * 60 * 1000, 
-    message: "Too many requests from this IP, please try again in hour"
-})
+// CORS
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL, // e.g. https://yourapp.vercel.app (no trailing slash)
+    credentials: true,
+  })
+)
 
+const limiter = rateLimit({
+  max: 1000,
+  windowMs: 60 * 60 * 1000,
+  message: 'Too many requests from this IP, please try again in hour',
+})
 app.use(limiter)
 
 app.set('query parser', 'extended')
 
-// EXPRESS READING DATA FROM BODY INTO REQ.BODY
-app.use(express.json({limit: '10kb'}))
+app.use(express.json({ limit: '10kb' }))
 
-app.use(
-  express.static(
-    path.join(__dirname, "../public")
-  )
-);
+app.use(express.static(path.join(__dirname, '../public')))
 
-// SANITIZE HTTP. ONLY ALLOW THE WHITE LISTED FIELDS TO USE DOUBLE VALUE [ARRAY] IF NOT USE THE LAST ONE AS A STRING
 app.use(hpp({
-    whitelist: [
-        'price',
-        'category',
-        'ratingsQuantity',
-        'ratingsAverage'
-    ]
-}));
+  whitelist: ['price', 'category', 'ratingsQuantity', 'ratingsAverage'],
+}))
 
-// REQUEST DETAILS
-app.use(morgan('dev'))
+// Only log in development
+if (process.env.NODE_ENV === 'development') {
+  app.use(morgan('dev'))
+}
 
-// ROUTES
+app.get("/", (_req, res) => {
+  res.status(200).json({ status: "ok", message: "API is running" });
+});
+
 app.use('/api/products', productRouter)
 app.use('/api/user', userRouter)
 app.use('/api/review', reviewRouter)
 app.use('/api/cart', cartRouter)
-app.use('/api/address', addressRouter);
-app.use('/api/orders', orderRouter);
-app.use('/api/payments', paymentRouter);
+app.use('/api/address', addressRouter)
+app.use('/api/orders', orderRouter)
+app.use('/api/payments', paymentRouter)
 
-// ROUTE ERROR
-app.use((req, res, next) => {
-    next(new AppError( `Cant find ${req.originalUrl} on this server 💩`, 404))
+app.use((req, _, next) => {
+  next(new AppError(`Cant find ${req.originalUrl} on this server 💩`, 404))
 })
 
 app.use(globalErrorHandler)
