@@ -16,12 +16,11 @@ export default function Layout({
   productModal: React.ReactNode;
 }>) {
   return (
-    
-      <div>
-        <Toaster />
-        {searchItemModal}
-        {productModal}
-        {children}
-      </div>
+    <div>
+      <Toaster />
+      {searchItemModal}
+      {productModal}
+      {children}
+    </div>
   );
 }
