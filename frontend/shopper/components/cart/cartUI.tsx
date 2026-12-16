@@ -1,5 +1,4 @@
 'use client';
-
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Trash2, Plus, Minus } from 'lucide-react';
 import Image from 'next/image';
@@ -16,7 +15,6 @@ export function CartSlideOver() {
     numOfCartItems,
     isLoading,
     removeItem,
-    isAdding,
     isRemoving,
     plusItem,
     minusItem
@@ -141,7 +139,7 @@ export function CartSlideOver() {
                                 e.stopPropagation(),
                                 plusItem(productId)
                               }}
-                              disabled={isAdding}
+                              disabled={isLoading}
                               className="text-slate-500 hover:text-black p-0.5"
                             >
                               <Plus className="w-3 h-3" />
