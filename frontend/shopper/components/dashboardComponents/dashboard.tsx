@@ -1,6 +1,7 @@
 'use client'
 import { useState } from "react"
-import { tabs} from "@/build/overview"
+// import { tabs } from "@/build/overview"
+import { tabs } from "@/dashboardTab/overview";
 import { useUser } from "@/Hook/tanstackHook/consume";
 import AdminCard from "./adminCard";
 import Summary from "./summary";
