@@ -5,10 +5,14 @@ export const socketConnection = (server: HTTPServer): void => {
     // Attach Socket.IO to that HTTP server
     const io = new SocketIOServer(server, {
         cors: {
-            origin: 'http://localhost:3000',
+            origin: [
+                "https://trendzcosmetics-7t6i.vercel.app",
+                "https://trendzcosmetics.vercel.app",
+            ],
             credentials: true,
         },
     });
+    
 
     let onlineUsers = 0;
 
