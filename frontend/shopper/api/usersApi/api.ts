@@ -5,7 +5,8 @@ import { LoginCredentials, SignUpCredentials, RecoveryEmailCredential, User, All
 import { UpdatePasswordPayload, UpdateProfilePayload } from "@/types/user";
 
 
-const API_URL = 'http://localhost:8000/api/user';
+// const API_URL = 'http://localhost:8000/api/user';
+const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user`;
 
 const apiFetch = async <T>(
   endpoint: string,
