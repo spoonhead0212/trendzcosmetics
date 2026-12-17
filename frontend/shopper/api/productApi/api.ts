@@ -3,12 +3,13 @@ import { SearchApiResponse } from "@/types/queryApi";
 
 
 // const API_URL = 'http://localhost:8000/api';
-const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
+// const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
 
 const apiFetchII = async <T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> => {
+  const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
   const response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     credentials: 'include',
