@@ -86,7 +86,8 @@ export default function NewArrivalSlider() {
               {/* Image Box */}
               <div className="relative aspect-3/4 w-full bg-[#EBEBEB] overflow-hidden mb-3">
                 <Image
-                  src={`${URL}${product.image}`}
+                  // src={`${URL}${product.image}`}
+                  src={`https://trendzcosmetics.onrender.com${product.image}`}
                   alt={product?.productName}
                   fill
                   className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"

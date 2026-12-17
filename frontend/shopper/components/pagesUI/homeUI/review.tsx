@@ -1,19 +1,10 @@
 'use client';
-
 import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import { useReviews } from '@/Hook/tanstackHook/consume';
-// import { Review } from '@/types/user';
 import { Spinner } from '@/components/ui/spinner';
 import Review from '@/components/dashboardComponents/products/review';
 
-
-// interface Review {
-//   id: string;
-//   quote: string;
-//   author: string;
-//   title: string;
-// }
 
 export default function ReviewSection() {
   const {data: reviews, isLoading, error} = useReviews()
