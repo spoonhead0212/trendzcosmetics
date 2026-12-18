@@ -9,7 +9,7 @@ export const socketConnection = (server: HTTPServer): void => {
         cors: {
             origin: [
                 process.env.FRONTEND_URL!,
-                "https://trendzcosmetics-7t6i.vercel.app",
+                "https://trendzcosmetics-7t6i.vercel.app"
             ],
             credentials: true,
         },

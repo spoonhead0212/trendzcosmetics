@@ -1,4 +1,3 @@
-
 import 'dotenv/config';
 import express from 'express'
 import morgan from 'morgan'
@@ -21,6 +20,21 @@ import { handlePaystackWebhook } from './controller/paymentVerifyAndWebhook';
 
 const app = express()
 
+console.log('ENV VAR', process.env.FRONTEND_URL);
+// CORS — must be first so preflight OPTIONS requests aren't blocked by anything below
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  'https://trendzcosmetics-7t6i.vercel.app',
+  'http://localhost:3000',
+].filter(Boolean) as string[];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+);
+
 // Render sits behind a proxy. Needed for secure cookies and real client IPs (rate limiter)
 app.set('trust proxy', 1)
 
@@ -38,21 +52,6 @@ app.use(
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 )
-
-console.log('ENV VAR', process.env.FRONTEND_URL);
-// CORS
-const allowedOrigins = [
-  process.env.FRONTEND_URL,
-  'https://trendzcosmetics-7t6i.vercel.app',
-  'http://localhost:3000',
-].filter(Boolean) as string[];
-
-app.use(
-  cors({
-    origin: allowedOrigins,
-    credentials: true,
-  })
-);
 
 const limiter = rateLimit({
   max: 1000,
