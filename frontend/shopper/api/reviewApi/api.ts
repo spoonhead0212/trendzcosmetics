@@ -1,8 +1,6 @@
 import { Review } from "@/types/user";
 
 const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/`;
-console.log(API_URL);
-
 
 const apiFetch = async <T>(
   endpoint: string,
