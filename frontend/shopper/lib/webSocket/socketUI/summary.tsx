@@ -1,6 +1,6 @@
 import { useGetAllProducts, useGetAllUsers } from "@/Hook/tanstackHook/consume";
 import { useEffect, useState } from "react";
-import { socket } from "@/lib/socket";
+import { socket } from "@/lib/webSocket/socket";
 
 export default function Summary() {
     const {data: users} = useGetAllUsers()

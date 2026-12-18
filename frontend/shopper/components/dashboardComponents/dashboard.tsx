@@ -4,7 +4,7 @@ import { useState } from "react"
 import { tabs } from "@/dashboardTab/overview";
 import { useUser } from "@/Hook/tanstackHook/consume";
 import AdminCard from "./adminCard";
-import Summary from "./summary";
+import Summary from "../../lib/webSocket/socketUI/summary";
 
 
 function Dashboard() {

@@ -49,7 +49,7 @@ export const addProduct = catchAsync(async (req, res, next) => {
   );
 
   //1. IF YOU ARE WONDERING WHERE THE IMAGE IS, THERE A MIDDLEWARE IN THE ROUTE THAT RUNS BEFORE THIS. IT IS RESPONSIBLE FOR THE IMAGE
-  // 2. YOU CAN ALSO CHECK THE PRE HOOK IN TH MODEL.
+  // 2. YOU CAN ALSO CHECK THE PRE HOOK IN THE MODEL.
 
   const doc = await Product.create(filteredFields);
 

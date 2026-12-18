@@ -3,11 +3,13 @@ import { Server as SocketIOServer, Socket } from 'socket.io';
 
 export const socketConnection = (server: HTTPServer): void => {
     // Attach Socket.IO to that HTTP server
+    console.log(process.env.FRONTEND_URL!);
+    
     const io = new SocketIOServer(server, {
         cors: {
             origin: [
+                process.env.FRONTEND_URL!,
                 "https://trendzcosmetics-7t6i.vercel.app",
-                "https://trendzcosmetics.vercel.app",
             ],
             credentials: true,
         },

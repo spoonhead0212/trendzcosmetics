@@ -39,13 +39,20 @@ app.use(
   })
 )
 
+console.log('ENV VAR', process.env.FRONTEND_URL);
 // CORS
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  'https://trendzcosmetics-7t6i.vercel.app',
+  'http://localhost:3000',
+].filter(Boolean) as string[];
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL, // e.g. https://yourapp.vercel.app (no trailing slash)
+    origin: allowedOrigins,
     credentials: true,
   })
-)
+);
 
 const limiter = rateLimit({
   max: 1000,

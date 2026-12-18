@@ -4,7 +4,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import Providers from "@/components/provider/tanstackProvider";
 import CosmeticsMenu from "@/components/menuComponents/menu/cosmeticsMenu";
-import SocketConnection from "@/components/socketUI/socketConnection";
+import SocketConnection from "@/lib/webSocket/socketConnection";
 import { CartProvider } from "@/components/provider/cartContext";
 import { CartSlideBox } from "@/components/cart/cartSlideBox";
 

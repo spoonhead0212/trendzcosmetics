@@ -2,8 +2,8 @@ import { AllProduct, CreateProductData, newArrivalsProducts, Product, ProductFil
 import { SearchApiResponse } from "@/types/queryApi";
 
 
-// const API_URL = 'http://localhost:8000/api';
-const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
+const API_URL = 'http://localhost:8000/api';
+// const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
 
 const apiFetchII = async <T>(
   endpoint: string,

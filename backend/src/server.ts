@@ -3,7 +3,7 @@ dotenv.config({ path: '../config.env' });
 import app from './app'
 import { createServer } from 'node:http';
 import { connectDB } from './config/db';
-import { socketConnection } from './utils/socket';
+import { socketConnection } from './utils/socket/socket';
 
 process.on('uncaughtException', (err: any) => {
     console.log('UNCAUGHT EXCEPTION 💥');
