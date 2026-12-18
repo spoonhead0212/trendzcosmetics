@@ -37,15 +37,6 @@ const createSendToken = (user: IUser, statusCode: number, res: Response) => {
     // 1. GENERATE TOKEN FOR THE SIGNED IN USER
     const token = signToken(user._id.toString(), user.role.toString())
 
-    // 2. THIS CONTROLS HOW THE BROWSER STORES THE JWT COOKIES
-    // const cookieOptions: CookieOptions = {
-    //     expires: new Date(
-    //         Date.now() + Number(process.env.JWT_COOKIES_EXPIRES_IN) * 24 * 60 * 60 * 1000
-    //     ),
-    //     httpOnly: true,
-    //     secure: process.env.NODE_ENV === 'production', // HTTPS only in production
-    //     sameSite: 'lax', // Required for cross-port cookie passing on localhost
-    // }
     const isProduction = process.env.NODE_ENV === 'production';
 
     const cookieOptions: CookieOptions = {
