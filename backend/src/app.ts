@@ -22,8 +22,7 @@ const app = express()
 // CORS — must be first so preflight OPTIONS requests aren't blocked by anything below
 const allowedOrigins = [
   process.env.FRONTEND_URL,
-  'https://trendzcosmetics-7t6i.vercel.app',
-  'http://localhost:3000',
+  'https://trendzcosmetics-7t6i.vercel.app'
 ].filter(Boolean) as string[];
 
 app.use(

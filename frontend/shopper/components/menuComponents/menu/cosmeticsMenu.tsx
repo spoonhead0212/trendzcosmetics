@@ -18,10 +18,10 @@ function CosmeticsMenu() {
         <p className={style.logo}>TrendZone</p>
         <nav className={style.navigation}>
           <Link href="/">Home</Link>
-          <Link href="/new-arrival">New Arrivals</Link>
+          {/* <Link href="/new-arrival">New Arrivals</Link> */}
           <Link href="/shop">Shop</Link>
-          <Link href="/contact">Contact</Link>
-          <Link href="/about">About Us</Link>
+          {/* <Link href="/contact">Contact</Link> */}
+          {/* <Link href="/about">About Us</Link> */}
         </nav>
         <div className={style.pro}>
           <div className={style.cartNsearch}>
