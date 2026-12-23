@@ -34,34 +34,30 @@ const signToken = (id: string, role: string) => {
 
 // THIS FUNCTION IS USED TO SIGNINTOKEN AND SEND BACK RESPONSE SO YOU WILL SEE IT ALOT INSIDE THE CONTROLLER FUNCTIONS
 const createSendToken = (user: IUser, statusCode: number, res: Response) => {
-    // 1. GENERATE TOKEN FOR THE SIGNED IN USER
-    const token = signToken(user._id.toString(), user.role.toString())
+  const token = signToken(user._id.toString(), user.role.toString());
 
-    const isProduction = process.env.NODE_ENV === 'production';
+  const isProduction = process.env.NODE_ENV === 'production';
 
-    const cookieOptions: CookieOptions = {
+  const cookieOptions: CookieOptions = {
     expires: new Date(
-        Date.now() + Number(process.env.JWT_COOKIES_EXPIRES_IN) * 24 * 60 * 60 * 1000
+      Date.now() + Number(process.env.JWT_COOKIES_EXPIRES_IN) * 24 * 60 * 60 * 1000
     ),
     httpOnly: true,
-    secure: isProduction,                    // required when sameSite is 'none'
+    secure: isProduction,                    // HTTPS only in production
     sameSite: isProduction ? 'none' : 'lax', // cross-site in prod, lax locally
-    };
+  };
 
-    if (process.env.NODE_ENV === 'production') cookieOptions.secure = true
+  res.cookie('jwt', token, cookieOptions);
 
-    // SAVE TO COOKIES
-    res.cookie('jwt', token, cookieOptions)
+  // Hide the password in the response
+  user.password = undefined as unknown as string;
 
-    // HIDE PASSWORD
-    user.password = undefined as unknown as string
-
-    res.status(statusCode).json({
-        status: 'success',
-        token,
-        user
-    })
-}
+  res.status(statusCode).json({
+    status: 'success',
+    token,
+    user,
+  });
+};
 
 export const protect = catchAsync(async(req:Request, res:Response, next:NextFunction) => {
     let token 
