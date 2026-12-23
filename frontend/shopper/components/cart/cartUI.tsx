@@ -86,7 +86,7 @@ export function CartSlideOver() {
                         {/* Product Thumbnail */}
                         <div className="relative w-16 h-16 bg-slate-100 rounded-lg overflow-hidden shrink-0 border border-slate-200">
                           <Image
-                          src={`${URL}${productImage}`}
+                          src={productImage}
                             alt={productName}
                             fill
                             className="object-cover"

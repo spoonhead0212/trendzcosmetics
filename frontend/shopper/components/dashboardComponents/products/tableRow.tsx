@@ -18,7 +18,7 @@ export function TableRow({ product, isOpen, onToggle }: TableRowProps) {
             <div className="flex gap-3 items-center">
                 <Image
                 crossOrigin="anonymous"
-                src={`${URL}${product?.image}`}
+                src={product.image}
                 width={25}
                 height={25}
                 alt={`${product?.productName}'s profile picture`}

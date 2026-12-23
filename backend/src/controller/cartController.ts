@@ -62,7 +62,6 @@ export const addToCart = catchAsync(async (req: Request, res: Response, next: Ne
 
 // 2. Get Logged-In User's Cart
 export const getLoggedUserCart = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-    
     const cart = await Cart.findOne({ user: req.user?.id }).populate({
         path: 'cartItems.product',
         select: 'productName image ratingsAverage'

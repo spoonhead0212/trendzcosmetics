@@ -60,13 +60,19 @@ export const ProductDetailView = ({id}: {id: string}) => {
         {/* Left Column: Product Image Canvas */}
         <div className="relative w-full h-[50vh] lg:h-auto bg-[#EBEBEB] flex items-center justify-center p-12 overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
           <div className="relative w-full h-full max-w-md aspect-square flex items-center justify-center">
-            <Image
-              src={`${URL}${product?.image}`}
-              alt={product?.productName ?? 'Product image'}
+            {product?.image && (
+              <Image
+              src={product.image}
+              width={500}
+              height={500}
+              loading="lazy"
+              alt={`${product.productName}'s profile picture`}
               fill
               className="object-cover object-center"
               priority
-            />
+
+              />
+            )}
           </div>
           {/* Metadata overlay on image corner */}
           <div className="absolute bottom-6 left-6 text-[10px] text-stone-500 font-mono tracking-widest uppercase">

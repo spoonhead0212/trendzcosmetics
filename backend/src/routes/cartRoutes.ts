@@ -5,7 +5,7 @@ import { protect, restrictTo } from '../controller/authController'
 
 const router = express.Router()
 
-router.use(protect, restrictTo('user'))
+router.use(protect)
 
 router.route('/')
 .get(getAllCarts)

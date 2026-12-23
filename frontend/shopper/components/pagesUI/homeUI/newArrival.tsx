@@ -8,8 +8,6 @@ import { useNewArrivals } from '@/Hook/tanstackHook/consume';
 import { Spinner } from '@/components/ui/spinner';
 import Image from 'next/image';
 
-const URL = process.env.NEXT_PUBLIC_BACKEND_URL;
-
 export default function NewArrivalSlider() {
 
   const { data: products, isLoading, error } = useNewArrivals()
@@ -86,8 +84,7 @@ export default function NewArrivalSlider() {
               {/* Image Box */}
               <div className="relative aspect-3/4 w-full bg-[#EBEBEB] overflow-hidden mb-3">
                 <Image
-                  crossOrigin="anonymous"
-                  src={`${URL}${product.image}`}
+                  src={product.image}
                   alt={product.productName}
                   fill
                   className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"

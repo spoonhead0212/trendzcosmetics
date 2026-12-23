@@ -13,3 +13,9 @@ export const filterObj = (
 
   return newObj;
 };
+
+// eg: extract "products/skin-care/laneige" from a Cloudinary URL
+export const getPublicId = (url: string): string | null => {
+  const match = url.match(/\/upload\/(?:v\d+\/)?(.+)\.[a-z0-9]+$/i);
+  return match ? match[1] : null;
+};

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import { useReviews } from '@/Hook/tanstackHook/consume';
 import { Spinner } from '@/components/ui/spinner';
-import Review from '@/components/dashboardComponents/products/review';
 
 
 export default function ReviewSection() {

@@ -18,7 +18,7 @@ export const ShoppingSearchItemCard = ({ item, onClick }: SearchItemCardProps) =
       {/* Light Gray Clean Canvas Image Container */}
       <div className="relative aspect-square w-full bg-[#EBEBEB] overflow-hidden mb-3 flex items-center justify-center">
         <Image
-          src={`${URL}${item.image}`}
+          src={item.image}
           alt={item.productName}
           width={180}
           height={180}

@@ -198,7 +198,7 @@ if (itemCount === 0) {
                     <div className="flex items-center gap-4">
                       <div className="relative w-16 h-16 bg-white rounded-xl overflow-hidden shrink-0 border border-slate-200">
                         <Image
-                          src={`${URL}${productImage}`}
+                          src={productImage}
                           alt={productName}
                           fill
                           className="object-cover"

@@ -13,7 +13,7 @@ import {
 } from '../controller/productController'
 import { protect, restrictTo } from '../controller/authController';
 import reviewRoute from './reviewRoutes'
-import upload from '../middleware/productImageFile/upload';
+import upload from '../utils/productImageFile/upload';
 
 const router = express.Router()
 

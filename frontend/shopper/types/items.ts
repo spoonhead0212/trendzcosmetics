@@ -31,7 +31,7 @@ export interface IReview {
 export interface Product {
   _id: string;
   productName: string;
-  category: string;
+  category: 'skin care' | 'make up' | 'hair care' | 'fragrance';
   ratingAverage: number;
   ratingQuantity: number;
   price: number;

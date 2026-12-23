@@ -4,23 +4,13 @@ import { User } from '@/types/user';
 import Link from 'next/link';
 import Image from 'next/image';
 
-// Type Guard: Checks if the item is a Product at runtime & compile-time
-// function isProduct(item: Product | User): item is Product {
-//   return 'price' in item || 'productName' in item;
-// }
 
-// interface SearchItemCardProps {
-//   user: Product | User;
-//   onClick?: (id: string) => void;
-// }
 interface SearchItemCardProps {
   item: Product;
   onClick?: (id: string) => void;
 }
 
 export const SearchItemCard = ({ item, onClick }: SearchItemCardProps) => {
-
-  const URL = process.env.NEXT_PUBLIC_BACKEND_URL;
   
   return (
     <div

@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import express from 'express'
 import morgan from 'morgan'
 import productRouter from './routes/productRoutes'
@@ -20,7 +19,6 @@ import { handlePaystackWebhook } from './controller/paymentVerifyAndWebhook';
 
 const app = express()
 
-console.log('ENV VAR', process.env.FRONTEND_URL);
 // CORS — must be first so preflight OPTIONS requests aren't blocked by anything below
 const allowedOrigins = [
   process.env.FRONTEND_URL,

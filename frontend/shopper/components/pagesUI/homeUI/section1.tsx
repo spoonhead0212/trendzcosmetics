@@ -5,8 +5,7 @@ import { AnimatedHeading, AnimatedParagraph } from '../typo/typo';
 import { useGetAllProducts } from '@/Hook/tanstackHook/consume';
 import { useMemo } from 'react';
 import { Spinner } from '@/components/ui/spinner';
-
-const URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+import Image from 'next/image';
 
 export default function Section1() {
     const {data: items, isLoading, error} = useGetAllProducts()
@@ -44,12 +43,12 @@ export default function Section1() {
           >
             {/* Image Container with subtle zoom */}
             <div className="relative aspect-4/5 w-full overflow-hidden bg-stone-200 mb-2">
-              <img
-                crossOrigin="anonymous"
-                src={`${URL}${product.image}`}
+              <Image
+              className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                fill
+                src={product.image}
                 alt={product.productName}
-                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-              />
+               />
             </div>
 
             {/* Bottom Metadata bar: Number on left, Linked Title on right */}

@@ -68,7 +68,7 @@ export default function EditProduct({
 
     defaultValues: {
       productName: product?.productName ?? "",
-      // category: product?.category ?? "skin care",
+      category: product?.category ?? "skin care",
       price: product?.price ?? 0,
     },
 

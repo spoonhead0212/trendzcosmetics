@@ -24,7 +24,7 @@ export function RelatedProducts({ productId }: RelatedProductsProps) {
           <Link href={`/shop/product/${item._id}`} key={item._id} className="group cursor-pointer space-y-3">
             <div className="relative aspect-square bg-slate-100 overflow-hidden rounded-lg">
               <Image
-                src={`${URL}${item.image}`}
+                src={item.image}
                 alt={item.productName}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"

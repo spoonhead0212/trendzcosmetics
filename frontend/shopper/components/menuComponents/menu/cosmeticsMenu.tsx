@@ -8,7 +8,7 @@ import { useCartModal } from '@/components/provider/cartContext';
 
 function CosmeticsMenu() {
   const { data: user} = useUser();
-  const {cart, numOfCartItems } = useCart();
+  const { numOfCartItems } = useCart();
   const { openCart } = useCartModal();
   
   const itemCount = numOfCartItems ?? 0;

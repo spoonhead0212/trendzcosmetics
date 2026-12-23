@@ -11,14 +11,16 @@ export default function DBViewProduct({ product }: { product?: Product }) {
     <div className='font-db-font p-5'>
       <div className='w-full flex gap-7'>
         <div className="basis-[45%] h-100px">
-            <Image
-            src='/image/products/download.jpeg'
-            width={500}
-            height={500}
-            loading="lazy"
-            alt={`${product?.productName}'s profile picture`}
-            className='w-full h-full object-cover'
-            />
+            {product?.image && (
+              <Image
+                src={product.image}
+                width={500}
+                height={500}
+                loading="lazy"
+                alt={`${product.productName}'s profile picture`}
+                className="w-full h-full object-cover"
+              />
+            )}
         </div>
         <div className='py-2.5 grow'>
             <h2 className='text-2xl font-medium'>{product?.productName}</h2>
