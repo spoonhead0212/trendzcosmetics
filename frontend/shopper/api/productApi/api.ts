@@ -20,11 +20,9 @@ const apiFetchII = async <T>(
   });
 
   const data = await response.json() 
-  console.log(data);
    
 
   if (!response.ok) {
-    console.log(data.message);
     throw new Error('Something went wrong');
   }
 
@@ -104,15 +102,12 @@ export const createProduct = async (
 ): Promise<Product> => {
   const formData = new FormData();
 
-  console.log([...formData.entries()])
   
 
   formData.append("productName", productData.productName);
   formData.append("category", productData.category);
   formData.append("price", String(productData.price));
   formData.append("image", productData.image);
-
-  console.log(formData);
 
   const data = await apiFetchII<{ data: { doc: Product } }>(
     "/products",

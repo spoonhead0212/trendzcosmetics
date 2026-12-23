@@ -48,7 +48,7 @@ const createSendToken = (user: IUser, statusCode: number, res: Response) => {
     sameSite: isProduction ? 'none' : 'lax', // cross-site in prod, lax locally
     };
 
-    // if (process.env.NODE_ENV === 'production') cookieOptions.secure = true
+    if (process.env.NODE_ENV === 'production') cookieOptions.secure = true
 
     // SAVE TO COOKIES
     res.cookie('jwt', token, cookieOptions)
