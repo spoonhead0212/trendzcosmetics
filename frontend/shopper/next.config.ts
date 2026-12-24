@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // ALLOW IMAGE TO LOAD FROM ONLY THIS URLs
   images: {
     unoptimized: process.env.NODE_ENV === "development",
     remotePatterns: [
@@ -29,7 +30,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: `${process.env.BACKEND_URL}/api/:path*`,
+        destination: `${backend}/api/:path*`,
       },
     ];
   },
