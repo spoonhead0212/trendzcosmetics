@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Disable server-side image optimization proxying during local development
     unoptimized: process.env.NODE_ENV === "development",
     remotePatterns: [
       {
@@ -23,6 +22,15 @@ const nextConfig: NextConfig = {
         pathname: "/images/**",
       },
     ],
+  },
+
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${process.env.BACKEND_URL}/api/:path*`,
+      },
+    ];
   },
 };
 
