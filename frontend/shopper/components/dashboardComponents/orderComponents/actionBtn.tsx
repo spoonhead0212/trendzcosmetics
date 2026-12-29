@@ -12,8 +12,6 @@ interface BtnProps {
 
 export function ActionBtn({id, optionBtn}: BtnProps) {
 
-  const queryClient = useQueryClient();
-
   const { singleOrder } = useOrder()
     
   return (
@@ -31,7 +29,6 @@ export function ActionBtn({id, optionBtn}: BtnProps) {
         <li>
           <Link 
           className='flex items-center gap-1 cursor-pointer hover:text-white' href={`dashboard/order-status/${id}`}
-          // onClick={() => mutate()} 
           >
             <SquarePen size={15} />
             Update

@@ -20,8 +20,6 @@ export function CartSlideOver() {
     minusItem
   } = useCart();
 
-  const URL = process.env.NEXT_PUBLIC_BACKEND_URL;
-  
 
   return (
     <AnimatePresence>
@@ -114,7 +112,7 @@ export function CartSlideOver() {
                               e.stopPropagation()
                             }}
                             disabled={isRemoving}
-                            className="text-slate-400 hover:text-red-500 transition-colors"
+                            className="text-slate-400 hover:text-red-500 transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -127,7 +125,7 @@ export function CartSlideOver() {
                                   minusItem(productId)
                                 }
                               }}
-                              className="text-slate-500 hover:text-black p-0.5"
+                              className="text-slate-500 hover:text-black p-0.5 cursor-pointer"
                             >
                               <Minus className="w-3 h-3" />
                             </button>
@@ -140,7 +138,7 @@ export function CartSlideOver() {
                                 plusItem(productId)
                               }}
                               disabled={isLoading}
-                              className="text-slate-500 hover:text-black p-0.5"
+                              className="text-slate-500 hover:text-black p-0.5 cursor-pointer"
                             >
                               <Plus className="w-3 h-3" />
                             </button>

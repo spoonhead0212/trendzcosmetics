@@ -17,6 +17,8 @@ import upload from '../utils/productImageFile/upload';
 
 const router = express.Router()
 
+router.get('/compare', compareProduct)
+
 router.route('/')
 .get(getAllProducts)
 .post(
@@ -36,7 +38,6 @@ router.get(
 router.use('/:productId/review', reviewRoute) // this is saying anytime you see that route redirect to reviewRoute
 
 router.get('/new-arrival', getNewProducts);
-router.get('/compare', compareProduct)
 
 router.get('/:id', getASingleProduct)
 

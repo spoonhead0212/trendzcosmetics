@@ -20,6 +20,7 @@ function CosmeticsMenu() {
           <Link href="/">Home</Link>
           {/* <Link href="/new-arrival">New Arrivals</Link> */}
           <Link href="/shop">Shop</Link>
+          {user?.role === 'admin' && <Link href="/dashboard">Dashboard</Link>}
           {/* <Link href="/contact">Contact</Link> */}
           {/* <Link href="/about">About Us</Link> */}
         </nav>

@@ -7,6 +7,7 @@ import { catchAsync } from '../error/catchAsync';
 import mongoose from 'mongoose';
 import { notifyCustomerOrderShipped } from '../utils/orderShippedMail/shipped';
 import { notifyCustomerOrderCompleted } from '../utils/orderCompletedEmail/completed';
+import { assertInStock } from '../utils/stocks';
 
 type OrderStatus =
   | 'pending'
@@ -66,10 +67,16 @@ export const createOrder = catchAsync(async (req: Request, res: Response, next: 
   }
 
   // 2. Verify selected address belongs to user
+  await assertInStock(
+    cart.cartItems.map((i) => ({ product: i.product, quantity: i.quantity }))
+  );
+  
   const address = await Address.findOne({ _id: addressId, user: userId });
   if (!address) {
     return next(new AppError('Invalid delivery address selected', 404));
   }
+
+
 
   // 3. Calculate total price matching frontend rules
   const subtotal = cart.totalCartPrice || 0;

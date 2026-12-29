@@ -4,6 +4,7 @@ import { catchAsync } from '../error/catchAsync';
 import AppError from '../error/appError';
 import Order, { IOrder } from '../models/orderModel';
 import { notifyCustomerOrderPaid } from '../utils/orderReceivedEmail/sendPaidMail';
+import { markOrderPaid } from '../utils/markOrderPaid';
 
 interface PaystackTransaction {
   status: string;
@@ -22,23 +23,19 @@ async function confirmOrderPayment(order: IOrder, tx: PaystackTransaction) {
     throw new AppError('Paid amount does not match order total', 400);
   }
 
-  // Only execute side effects on the first transition to 'paid'
-  if (order.paymentStatus !== 'paid') {
-    order.paymentStatus = 'paid';
-    order.paidAt = new Date();
-    if (order.status === 'pending') {
-      order.status = 'processing';
-    }
-    await order.save();
-    
+  // Returns the order only for the FIRST caller; null if already processed
+  const updated = await markOrderPaid(order._id.toString());
+
+  if (updated) {
     try {
-        await notifyCustomerOrderPaid(order._id.toString());
+      await notifyCustomerOrderPaid(updated._id.toString());
     } catch (emailErr) {
-        console.error('Failed to send order receipt email:', emailErr);
+      console.error('Failed to send order receipt email:', emailErr);
     }
   }
 
-  return order;
+  // Return the latest version so the response shows the paid status
+  return (await Order.findById(order._id)) ?? order;
 }
 
 export const verifyPayment = catchAsync( async (req: Request, res: Response, next: NextFunction) => {
@@ -86,11 +83,17 @@ export const verifyPayment = catchAsync( async (req: Request, res: Response, nex
       return
     }
 
-    await confirmOrderPayment(order, tx);
+    // await confirmOrderPayment(order, tx);
+
+    // res.status(200).json({
+    //   status: 'success',
+    //   data: { order },
+    // });
+    const paidOrder = await confirmOrderPayment(order, tx);
 
     res.status(200).json({
       status: 'success',
-      data: { order },
+      data: { order: paidOrder },
     });
   }
 );

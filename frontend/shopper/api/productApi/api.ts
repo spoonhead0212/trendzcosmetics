@@ -1,5 +1,6 @@
 import { AllProduct, CreateProductData, newArrivalsProducts, Product, ProductFilters, relatedProductsType, UpdateProductData } from "@/types/items";
 import { SearchApiResponse } from "@/types/queryApi";
+import { CompareProductsResponse } from "@/types/items";
 
 const API_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
 
@@ -74,6 +75,7 @@ export const updateProduct = async (
   formData.append("productName", productData.productName);
   formData.append("category", productData.category);
   formData.append("price", String(productData.price));
+  formData.append("stock", String(productData.price))
 
   if (productData.image) {
     formData.append("image", productData.image);
@@ -101,8 +103,6 @@ export const createProduct = async (
   productData: CreateProductData
 ): Promise<Product> => {
   const formData = new FormData();
-
-  
 
   formData.append("productName", productData.productName);
   formData.append("category", productData.category);
@@ -135,4 +135,35 @@ export const newArrivals = async (): Promise<newArrivalsProducts> => {
 export const relatedProducts = async (productId: string): Promise<relatedProductsType> => {
   const response = await apiFetchII<relatedProductsType>(`/products/${productId}/related`);
   return response;
+}
+
+export async function compareProductsApi(productNames: string[]): Promise<Product[]> {
+  const cleaned = productNames.map((name) => name.trim()).filter(Boolean);
+
+  if (cleaned.length === 0) {
+    return [];
+  }
+
+  if (cleaned.length > 2) {
+    throw new Error('You can compare at most 2 products at a time.');
+  }
+
+  const params = new URLSearchParams({
+    productName: cleaned.join(','),
+  });
+
+  const res = await fetch(`/api/products/compare?${params.toString()}`, {
+    method: 'GET',
+    credentials: 'include',
+    cache: 'no-store',
+  });
+
+  const payload = await res.json().catch(() => ({}));
+  console.log(payload);
+
+  if (!res.ok) {
+    throw new Error(payload?.message || payload?.error || 'Failed to compare products.');
+  }
+
+  return (payload as CompareProductsResponse).data?.result ?? [];
 }

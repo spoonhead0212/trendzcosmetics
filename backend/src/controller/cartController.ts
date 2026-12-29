@@ -3,24 +3,22 @@ import { catchAsync } from '../error/catchAsync';
 import Product from '../models/productModel';
 import AppError from '../error/appError';
 import { Cart } from '../models/cartModel';
+import { assertInStock } from '../utils/stocks';
 
 export const addToCart = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
     const { productId, quantity = 1 } = req.body;
     const userId = req.user?.id;
 
-    // Step A: Check if the product exists in DB and grab its official price
     const product = await Product.findById(productId);
     if (!product) {
         return next(new AppError('No product found with that ID', 404));
     }
 
-    console.log(product);
-
-    // Step B: Find the user's cart (KEEP UNPOPULATED so .save() and .findIndex() work seamlessly)
     let cart = await Cart.findOne({ user: userId });
-    
-    // LETS CREATE A CART FOR THE USER IF HE DOESNT HAVE ONE
+
     if (!cart) {
+        await assertInStock([{ product: productId, quantity }]);
+
         cart = await Cart.create({
             user: userId,
             cartItems: [{
@@ -30,26 +28,23 @@ export const addToCart = catchAsync(async (req: Request, res: Response, next: Ne
             }]
         });
     } else {
-        // Scenario 2: User already has a cart -> Check if this product is already in it
         const itemIndex = cart.cartItems.findIndex(item => item.product.toString() === productId);
 
         if (itemIndex > -1) {
-            // Product exists in cart -> Increase quantity
-            // cart.cartItems[itemIndex].quantity += quantity;
-            return
+            const newQuantity = cart.cartItems[itemIndex].quantity + quantity;
+            await assertInStock([{ product: productId, quantity: newQuantity }]);
+            cart.cartItems[itemIndex].quantity = newQuantity;
         } else {
-            // Product not in cart -> Push as a new item array entry
+            await assertInStock([{ product: productId, quantity }]);
             cart.cartItems.push({ product: productId, quantity, price: product.price });
         }
     }
 
-    // Step C: Save changes -> This triggers cartSchema.pre('save') to recalculate totalCartPrice automatically!
     await cart.save();
 
-    // Step D: Populate the cart right before responding so the frontend gets productName, image, etc.
     const populatedCart = await Cart.findById(cart._id).populate({
         path: 'cartItems.product',
-        select: 'productName image price'
+        select: 'productName image price stock'
     });
 
     res.status(200).json({
@@ -135,6 +130,9 @@ export const increaseQuantity = catchAsync( async (req: Request, res: Response, 
     }
 
     // 6. INCREASE QUANTITY
+    await assertInStock([
+        { product: productId, quantity: userCart.cartItems[itemIndex].quantity + 1 },
+    ]);
     userCart.cartItems[itemIndex].quantity += 1;
 
     // 7. SAVE CART

@@ -63,14 +63,10 @@ export const ProductDetailView = ({id}: {id: string}) => {
             {product?.image && (
               <Image
               src={product.image}
-              width={500}
-              height={500}
               loading="lazy"
               alt={`${product.productName}'s profile picture`}
               fill
               className="object-cover object-center"
-              priority
-
               />
             )}
           </div>

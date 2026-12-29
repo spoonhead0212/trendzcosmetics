@@ -7,6 +7,7 @@ export interface IProduct extends Document {
     ratingAverage: number,
     ratingQuantity: number,
     price: number,
+    stock: number,
     image: string,
     slug: string,
     unreleased?: boolean,
@@ -36,6 +37,12 @@ const productSchema = new Schema<IProduct>({
         type: Number, 
         required: [true, "price is required"], 
         min: [1, "price must be positive"] 
+    },
+    stock: {
+        type: Number,
+        required: [true, "stock is required"],
+        min: [0, "stock cannot be negative"],
+        default: 0,
     },
     ratingAverage: {
         type: Number,

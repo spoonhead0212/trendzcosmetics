@@ -19,7 +19,8 @@ export const updateProduct = catchAsync(
       req.body,
       "productName",
       "category",
-      "price"
+      "price",
+      "stock"
     ) as Record<string, unknown>;
 
     let oldImageUrl: string | undefined;
@@ -101,7 +102,8 @@ export const addProduct = catchAsync(
     }
     
     // FILTER THE USELESS CATEGORIES
-    const filteredInputs = filterObj(req.body, "productName", "category", "price");
+    const filteredInputs = filterObj(req.body, "productName", "category", "price", "stock");
+    // const filteredInputs = filterObj(req.body, "productName", "category", "price");
 
     // EXTRACT NAME AND CATEGORIES
     const { productName, category } = filteredInputs;
@@ -168,56 +170,61 @@ export const deleteProduct = catchAsync(
   }
 );
 
-
 export const compareProduct = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
+    const products = req.query.productName as string;
 
-      const products = req.query.productName as string
-
-      if (!products) {
-        return next(new AppError('Cant find product', 404))
-      }
-
-      let query = products.split(',')
-
-      if (query.length > 2) {
-        return next(new AppError('invalid search', 403))
-      }
-
-      const result = await Product.find({
-          productName: {
-            $in: query
-          }
-      })
-
-      res.status(200).json({
-        status: 'success',
-        data: {
-          result
-        }
-      })
-  })
-
-  export const getRelatedProducts = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-    const { productId } = req.params;
-
-    // 1. Find the current product to get its category/tags
-    const product = await Product.findById(productId);
-    if (!product) {
-        return next(new AppError('Product not found', 404));
+    if (!products) {
+      return next(new AppError('Cant find product', 404));
     }
 
-    // 2. Find other products in the same category, excluding this product
-    const relatedProducts = await Product.find({
-        category: product.category,
-        _id: { $ne: productId } // $ne means "not equal"
-    }).limit(4); // Limit to 4 items for a clean grid
+    const productArray = products.split(',');
+
+    const query: string[] = productArray.map(product =>
+      product.trim().replace(/\b\w/g, char => char.toUpperCase())
+    );
+
+    if (query.length !== 2 || query.some(product => !product)) {
+      return next(new AppError('Invalid search. Provide exactly two products.', 403));
+    }
+
+    console.log(query);
+
+    const result = await Product.find({
+      productName: {
+        $in: query
+      }
+    });
 
     res.status(200).json({
-        status: 'success',
-        size: relatedProducts.length,
-        data: { products: relatedProducts }
+      status: 'success',
+      data: {
+        result
+      }
     });
+  }
+);
+
+export const getRelatedProducts = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
+  const { productId } = req.params;
+
+  // 1. Find the current product to get its category/tags
+  const product = await Product.findById(productId);
+  if (!product) {
+      return next(new AppError('Product not found', 404));
+  }
+
+  // 2. Find other products in the same category, excluding this product
+  const relatedProducts = await Product.find({
+      category: product.category,
+      _id: { $ne: productId } // $ne means "not equal"
+  }).limit(4); // Limit to 4 items for a clean grid
+
+  res.status(200).json({
+      status: 'success',
+      size: relatedProducts.length,
+      data: { products: relatedProducts }
+  });
 });
 
 

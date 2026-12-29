@@ -35,6 +35,7 @@ export interface Product {
   ratingAverage: number;
   ratingQuantity: number;
   price: number;
+  stock: number
   image: string;
   createdAt: string;
   updatedAt: string;
@@ -102,4 +103,11 @@ export interface relatedProductsType {
   data: {
     products: Product[]
   }
+}
+
+export interface CompareProductsResponse {
+  status: 'success';
+  data: {
+    result: Product[];
+  };
 }

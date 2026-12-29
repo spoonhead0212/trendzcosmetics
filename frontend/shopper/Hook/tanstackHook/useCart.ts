@@ -40,6 +40,9 @@ export function useCart() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['cart', 'user'] });
     },
+    onError: (error) => {
+      toast.error(error.message); // backend message if step 1 threw it
+    },
   })
 
   // minus item
@@ -48,6 +51,9 @@ export function useCart() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['cart', 'user'] });
     },
+    onError: (error) => {
+      toast.error(error.message)
+    }
   })
 
   return {

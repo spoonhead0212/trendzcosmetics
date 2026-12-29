@@ -10,6 +10,7 @@ export default function DashboardLayout({
   searchUserModal,
   order,
   status,
+  viewOrder,
   children
 }: {
     productModal: React.ReactNode
@@ -21,6 +22,7 @@ export default function DashboardLayout({
     searchUserModal: React.ReactNode
     order: React.ReactNode,
     status: React.ReactNode,
+    viewOrder: React.ReactNode,
     children: React.ReactNode
 }) {
   return (
@@ -35,6 +37,7 @@ export default function DashboardLayout({
         {searchUserModal}
         {order}
         {status}
+        {viewOrder}
         {children}
       </OpenDeleteProvider>
         

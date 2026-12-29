@@ -23,6 +23,7 @@ export interface IOrder extends Document {
   paymentReference?: string;
   paidAt?: Date;
   totalPrice: number;
+  stockIssue?: boolean;
   status: 'pending' | 'processing' | 'shipped' | 'completed' | 'cancelled';
   createdAt: Date;
   updatedAt: Date;
@@ -55,6 +56,7 @@ const orderSchema = new Schema<IOrder>(
       state: { type: String, required: true },
       localGovernmentArea: { type: String, required: true },
     },
+    stockIssue: { type: Boolean, default: false },
     paymentMethod: { type: String, enum: ['card', 'cod'], required: true },
     paymentStatus: {
       type: String,
