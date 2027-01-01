@@ -1,6 +1,6 @@
 import express from 'express'
 import { addToCart, clearCart, decreaseQuantity, deleteItem, getAllCarts, getLoggedUserCart, increaseQuantity} from '../controller/cartController'
-import { protect, restrictTo } from '../controller/authController'
+import { protect } from '../controller/authController'
 
 
 const router = express.Router()

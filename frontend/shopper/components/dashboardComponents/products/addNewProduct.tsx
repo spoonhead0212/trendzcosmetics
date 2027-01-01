@@ -12,7 +12,6 @@ import { createProduct } from "@/api/productApi/api";
 // ─────────────────────────────────────────────
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
-const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 const productSchema = z.object({
   productName: z
@@ -28,6 +27,10 @@ const productSchema = z.object({
     .coerce
     .number()
     .positive("Price must be greater than 0"),
+
+  stock: z.coerce
+  .number({ message: "Stock must be a number" })
+  .positive("Stock must be greater than 0"),
 
   image: z
   .instanceof(File, {
@@ -88,12 +91,12 @@ export default function AddNewProduct() {
   return (
     <div className="flex w-full justify-center">
         <form onSubmit={handleSubmit(onSubmit)}
-        className="w-full space-y-6"
+        className="w-full space-y-3"
         >
         {/* API ERROR */}
 
         {error && (
-            <p className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+            <p className="rounded-md border border-red-200 bg-red-50 p-3 text-red-600">
             {error.message}
             </p>
         )}
@@ -103,21 +106,20 @@ export default function AddNewProduct() {
         <div className="space-y-2">
             <label
             htmlFor="productName"
-            className="text-sm font-medium"
+            className="text-xs font-medium"
             >
             Product name
             </label>
-
             <input
             {...register("productName")}
             id="productName"
             type="text"
             placeholder="Enter product name"
-            className="h-10 w-full rounded-md border border-gray-300 px-3 text-sm outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
+            className="h-10 w-full rounded-md border border-gray-300 px-3 text-slim outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
             />
 
             {errors.productName && (
-            <p className="text-sm text-red-500">
+            <p className=" text-slim text-red-500">
                 {errors.productName.message}
             </p>
             )}
@@ -128,7 +130,7 @@ export default function AddNewProduct() {
         <div className="space-y-2">
             <label
             htmlFor="category"
-            className="text-sm font-medium"
+            className="text-xs font-medium"
             >
             Category
             </label>
@@ -136,7 +138,7 @@ export default function AddNewProduct() {
             <select
             {...register("category")}
             id="category"
-            className="h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-sm outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
+            className="h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-slim outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
             >
             <option value="skin care">Skin Care</option>
             <option value="make up">Make Up</option>
@@ -145,7 +147,7 @@ export default function AddNewProduct() {
             </select>
 
             {errors.category && (
-            <p className="text-sm text-red-500">
+            <p className="text-slim text-red-500">
                 {errors.category.message}
             </p>
             )}
@@ -156,7 +158,7 @@ export default function AddNewProduct() {
         <div className="space-y-2">
             <label
             htmlFor="price"
-            className="text-sm font-medium"
+            className="text-xs font-medium"
             >
             Price
             </label>
@@ -166,12 +168,36 @@ export default function AddNewProduct() {
             id="price"
             type="text"
             placeholder="Enter price"
-            className="h-10 w-full rounded-md border border-gray-300 px-3 text-sm outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
+            className="h-10 w-full rounded-md border border-gray-300 px-3 text-slim outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
             />
 
             {errors.price && (
-            <p className="text-sm text-red-500">
+            <p className="text-slim text-red-500">
                 {errors.price.message}
+            </p>
+            )}
+        </div>
+
+        {/* STOCK */}
+        <div className="space-y-2">
+            <label
+            htmlFor="stock"
+            className="text-xs font-medium"
+            >
+            Stock
+            </label>
+
+            <input
+            {...register("stock")}
+            id="stock"
+            type="text"
+            placeholder="Enter price"
+            className="h-10 w-full rounded-md border border-gray-300 px-3 text-slim outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
+            />
+
+            {errors.stock && (
+            <p className="text-slim text-red-500">
+                {errors.stock.message}
             </p>
             )}
         </div>
@@ -179,6 +205,12 @@ export default function AddNewProduct() {
         {/* IMAGE */}
 
         <div className="space-y-2">
+            <label
+            htmlFor="stock"
+            className="text-xs font-medium"
+            >
+            Product Image
+            </label>
             <Controller
                 name="image"
                 control={control}
@@ -190,13 +222,13 @@ export default function AddNewProduct() {
                     onChange={(e) => {
                         field.onChange(e.target.files?.[0]);
                     }}
-                    className="h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
+                    className="h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-slim outline-none transition focus:border-black focus:ring-2 focus:ring-gray-200"
                     />
                 )}
             />
 
             {errors.image && (
-                <p className="text-sm text-red-500">
+                <p className=" text-slim text-red-500">
                 {errors.image.message}
                 </p>
             )}
@@ -207,7 +239,7 @@ export default function AddNewProduct() {
         <button
             type="submit"
             disabled={isPending}
-            className="h-10 w-full rounded-md bg-black px-4 text-sm font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-10 w-full rounded-md bg-black px-4 text-xs font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
             {isPending ? "Creating product..." : "Create product"}
         </button>

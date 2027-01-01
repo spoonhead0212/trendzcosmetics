@@ -31,6 +31,7 @@ export const apiFetch = async <T>(
 
   // 3. Handle HTTP errors (4xx, 5xx) using the parsed error message from the backend
   if (!response.ok) {
+    console.log(data.error.statusCode);
     throw new Error(data?.message || 'Something went wrong');
   }
   

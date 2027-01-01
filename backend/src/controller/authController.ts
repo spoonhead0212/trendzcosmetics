@@ -85,8 +85,28 @@ export const protect = catchAsync(async(req:Request, res:Response, next:NextFunc
     req.user = currentUser;
 
     next();
-    
 })
+
+export const getSession = catchAsync(
+  async (req: Request, res: Response): Promise<void> => {
+
+    const token = req.cookies?.jwt;
+
+    // USED THIS CAUSE I DONT WANT TO THROW AN ERROR WHEN NO ONE IS LOGGED IN
+    if (!token) {
+      res.status(200).json({ status: 'success', data: { user: null } });
+      return;
+    }
+
+    try {
+      const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { id: string };
+      const user = await User.findById(decoded.id);
+      res.status(200).json({ status: 'success', data: { user } });
+    } catch {
+      res.status(200).json({ status: 'success', data: { user: null } });
+    }
+  }
+);
 
 export const restrictTo = (...roles: string[]) => {
     return catchAsync(async (req: Request, res: Response, next: NextFunction) => {

@@ -1,8 +1,10 @@
 import express from 'express'
-import { login, signUp, forgotPassword, resetPassword, updatePassword, protect, restrictTo, logout} from '../controller/authController'
+import { login, signUp, forgotPassword, resetPassword, updatePassword, protect, restrictTo, logout, getSession} from '../controller/authController'
 import { deleteMe, deleteUser, findUsers, getAllUser, getMe, getUser, updateProfile, updateUser } from '../controller/userController'
 
 const router = express.Router()
+
+router.get('/session', getSession);
 
 // Unprotected
 router.post('/login', login)

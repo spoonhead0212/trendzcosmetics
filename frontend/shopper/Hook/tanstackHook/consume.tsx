@@ -1,18 +1,27 @@
 'use client';
 import { useQuery } from '@tanstack/react-query';
-import { getCurrentUser, getAllUser, getAUser } from '@/api/usersApi/api';
+import { getCurrentUser, getAllUser, getAUser, getSession } from '@/api/usersApi/api';
 import type { User, AllUser, Review } from '@/types/user';
 import { AllProduct, newArrivalsProducts, Product, ProductFilters, UserFilters } from '@/types/items';
 import { getAllProducts, getAProduct, newArrivals, relatedProducts} from '@/api/productApi/api';
 import { fetchReviews } from '@/api/reviewApi/api';
 
-export const useUser = () => {
-  return useQuery<User | null>({
-    queryKey: ['user'], //the data saved in this disappear on refresh
-    queryFn: getCurrentUser, // getCurrentUser resaves it to the cache. it could be any api fetch of any data you want not necessarily getCurrenUser
+// export const useUser = () => {
+//   return useQuery<User | null>({
+//     queryKey: ['user'], //the data saved in this disappear on refresh
+//     queryFn: getCurrentUser, // getCurrentUser resaves it to the cache. it could be any api fetch of any data you want not necessarily getCurrenUser
+//     retry: false,
+//   });
+// };
+
+export function useUser() {
+  return useQuery({
+    queryKey: ['user'],
+    queryFn: getSession,
     retry: false,
+    staleTime: 5 * 60 * 1000,
   });
-};
+}
 
 export const useGetAllUsers = (
   page: number = 1, 

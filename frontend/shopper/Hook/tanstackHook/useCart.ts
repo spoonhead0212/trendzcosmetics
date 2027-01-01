@@ -3,13 +3,16 @@
 import { addToCartApi, decreaseItemQuantityApi, getCart, increaseItemQuantityApi, removeCartItemApi } from '@/api/cartApi/api';
 import { useQuery, useMutation, useQueryClient, Query } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { useUser } from './consume';
 
 export function useCart() {
+  const { data: user } = useUser();
   const queryClient = useQueryClient();
 
   // Fetch Cart Query
   const cartQuery = useQuery({
     queryKey: ['cart', 'user'],
+    enabled: !!user,   // no user, no request
     queryFn: getCart,
   });
 
@@ -19,9 +22,11 @@ export function useCart() {
     addToCartApi(productId, quantity),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['cart', 'user'] });
-    },
-    onError: () => {
-       toast.error('cant add new product to cart')
+    }
+    ,
+    onError: (error) => {
+      console.log(error.message);
+       toast.error(error.message || 'cant add new product to cart')
     },
   });
 
@@ -60,7 +65,7 @@ export function useCart() {
     ...cartQuery,
     cart: cartQuery.data?.data?.cart || cartQuery.data?.data?.userCart,
     numOfCartItems: cartQuery.data?.numOfCartItems ?? 0,
-    addToCart: addToCartMutation.mutateAsync,
+    addToCart: addToCartMutation.mutate,
     pending: cartQuery.isLoading,
     removeItem: removeItemMutation.mutate,
     isRemoving: removeItemMutation.isPending,

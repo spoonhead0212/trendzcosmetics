@@ -8,6 +8,7 @@ import SocketConnection from "@/lib/webSocket/socketConnection";
 import { CartProvider } from "@/components/provider/cartContext";
 import { CartSlideBox } from "@/components/cart/cartSlideBox";
 
+
 const unbounded = Unbounded({
   weight: ["400", "700"],
   variable: "--font-unbounded",

@@ -20,6 +20,28 @@ export const getMe = catchAsync(async (req: Request, res: Response, next: NextFu
     })
 })
 
+// export const getMe = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
+//     const user = req.user;
+
+//     if (!user) {
+//         res.status(200).json({
+//             status: 'success',
+//             data: {
+//                 user: null,
+//             },
+//         });
+
+//         return;
+//     }
+
+//     res.status(200).json({
+//         status: 'success',
+//         data: {
+//             user,
+//         },
+//     });
+// });
+
 export const updateProfile = catchAsync(async(req: Request,  res: Response, next: NextFunction) => {
     
     // 1. CHECK IF THEY TAMPER WITH THIS FIELDS

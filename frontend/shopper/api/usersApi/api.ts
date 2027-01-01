@@ -30,6 +30,11 @@ const apiFetch = async <T>(
   return data;
 };
 
+export const getSession = async () => {
+  const res = await apiFetch<{ data: { user: User | null } }>('/session');
+  return res.data.user;
+};
+
 export const loginUser = async (credentials: LoginCredentials) => {
   return apiFetch('/login', {
     method: 'POST',
